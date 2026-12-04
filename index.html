@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoMetropolitano · Mapa de oportunidad comercial de Lima</title>
+  <meta name="description" content="GeoMetropolitano convierte 92.655 manzanas de Lima Metropolitana en un índice de oportunidad comercial y una ficha interpretativa. Demo interactiva del proyecto de Jhosep Steeven Huamani García." />
+  <meta property="og:title" content="GeoMetropolitano · Mapa de oportunidad comercial de Lima" />
+  <meta property="og:description" content="43 distritos, 92.655 manzanas y 6 rubros en un mapa de oportunidad comercial con ficha interpretativa y PDF." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232c313f'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial' font-size='24' font-weight='700' fill='white'%3EGM%3C/text%3E%3Crect x='46' y='46' width='18' height='18' fill='%23e43540'/%3E%3C/svg%3E" />
+  <link href="vendor/maplibre-gl.css" rel="stylesheet" />
+  <link href="css/showcase.css" rel="stylesheet" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">GM</span>
+      <span>GeoMetropolitano<small>Lima Metropolitana</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#demo">Demo</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#ficha">Ficha</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#tecnologia">Tecnología</a>
+      <a href="#autor">Autor</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm" href="docs/documentacion.html" target="_blank" rel="noopener">Documentación</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Proyecto académico · DEVIOZ Company</span>
+        <h1>GeoMetropolitano</h1>
+        <p class="hero-lead">El mapa que convierte 92.655 manzanas de Lima en una decisión comercial que se puede leer, cuestionar y auditar.</p>
+        <p>No es un mapa de calor: es una cadena de explicación <b>dato → señal → lectura → recomendación → fuente</b>. Cada número de la ficha se rastrea hasta su tabla, su fórmula y su dataset.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Explorar el mapa</a>
+          <a class="btn btn-outline" href="ficha.html?idmanzana=150122009000020&amp;rubro=gastronomia" target="_blank" rel="noopener">Ver una ficha real</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>43</strong><span>distritos</span></div>
+          <div><strong>92.655</strong><span>manzanas</span></div>
+          <div><strong>6</strong><span>rubros</span></div>
+          <div><strong>0–100</strong><span>índice IOC</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span>geometropolitano · vista de manzanas por oportunidad</span></div>
+          <img src="assets/02-manzanas-gastronomia.png" alt="Interfaz de GeoMetropolitano con el mapa de Lima y las manzanas coloreadas por oportunidad comercial" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="async" />
+        </figure>
+        <div class="float-chip">
+          <span class="dot"></span>
+          <div><strong>100 / 100</strong><span>oportunidad · Miraflores</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MÉTRICAS ============ -->
+  <section class="metrics" aria-label="Cifras del proyecto">
+    <div class="wrap metrics-grid">
+      <div class="metric"><strong>43</strong><span>distritos</span></div>
+      <div class="metric"><strong>92.655</strong><span>manzanas cargadas</span></div>
+      <div class="metric"><strong>17.967</strong><span>locales geolocalizados</span></div>
+      <div class="metric"><strong>53.757</strong><span>anclas de proximidad</span></div>
+      <div class="metric"><strong>10.007</strong><span>locales MINEDU</span></div>
+      <div class="metric"><strong>108.602</strong><span>polígonos de zonificación</span></div>
+    </div>
+  </section>
+
+  <!-- ============ DEMO ============ -->
+  <section class="section demo" id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Demo interactiva</div>
+        <h2>Explora el mapa con datos reales</h2>
+        <p>Elige un distrito, un rubro y haz clic en una manzana. La demo carga geometrías y atributos reales del proyecto para 14 distritos representativos; el sistema completo cubre los 43 distritos de Lima Metropolitana.</p>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-toolbar">
+          <label for="demoDistrito">Distrito</label>
+          <select id="demoDistrito" aria-label="Seleccionar distrito"></select>
+          <label for="demoRubro">Rubro</label>
+          <select id="demoRubro" aria-label="Seleccionar rubro">
+            <option value="ninguno">Oportunidad base</option>
+            <option value="gastronomia" selected>Gastronomía</option>
+            <option value="cuidado">Cuidado personal</option>
+            <option value="alimentos">Alimentos</option>
+            <option value="salud">Salud</option>
+            <option value="financiero">Financiero</option>
+            <option value="automotriz">Automotriz</option>
+          </select>
+          <div class="tool-group">
+            <button type="button" class="chip-toggle" data-layer="manzanas" aria-pressed="true">Manzanas</button>
+            <button type="button" class="chip-toggle" data-layer="empresas" aria-pressed="false">Locales</button>
+            <button type="button" class="chip-toggle" data-layer="distritos" aria-pressed="true">Distritos</button>
+            <button type="button" class="chip-toggle" id="demo3d" aria-pressed="false">3D</button>
+          </div>
+        </div>
+
+        <div class="demo-stage">
+          <div id="demoMap" role="application" aria-label="Mapa interactivo de oportunidad comercial"></div>
+          <div class="demo-loading" id="demoLoading">
+            <div><div class="spin"></div>Cargando manzanas reales…</div>
+          </div>
+          <aside class="demo-panel" id="demoPanel" aria-live="polite">
+            <h3 id="panelNombre">Lima Metropolitana</h3>
+            <div class="sub" id="panelSub">Selecciona un distrito para empezar</div>
+            <div class="panel-kpis">
+              <div><strong id="panelManzanas">—</strong><span>manzanas</span></div>
+              <div><strong id="panelEmpresas">—</strong><span>locales</span></div>
+              <div><strong id="panelPromedio">—</strong><span>IOC promedio</span></div>
+              <div><strong id="panelRubro">—</strong><span>rubro activo</span></div>
+            </div>
+            <div class="panel-top" id="panelTop">
+              <b>Top oportunidades</b>
+              <ol id="panelTopList"></ol>
+            </div>
+          </aside>
+          <div class="demo-legend">
+            <b id="legendTitle">Oportunidad · Gastronomía</b>
+            <div class="legend-bar"></div>
+            <div class="legend-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+          </div>
+        </div>
+        <div class="demo-note">
+          Demo con 14 distritos y 21 MB de datos reales del proyecto. El sistema original cubre 43 distritos, 92.655 manzanas y 22 tablas.
+          <a href="#ficha">Ver fichas reales →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUNCIONES ============ -->
+  <section class="section alt" id="funciones">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Módulos principales</div>
+        <h2>Un tablero para decidir, no solo para mirar</h2>
+        <p>Cada módulo existe en la interfaz y está respaldado por el código, el esquema y los scripts del proyecto.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg></div>
+          <h3>Mapa 2D y 3D</h3>
+          <p>MapLibre GL JS con distritos, manzanas, locales y edificios en extrusión. Etiquetas de calles y vista volumétrica a partir de zoom 15.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V4h2v16H4zm4 0V9h2v11H8zm4 0V6h2v14h-2zm4 0v-7h2v7h-2z"/></svg></div>
+          <h3>Oportunidad por rubro</h3>
+          <p>Índice IOC de 0 a 100 que combina mercado, NSE, ecosistema y accesibilidad, y descuenta la competencia activa del rubro elegido.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 11h8v2H8v-2zm0 4h8v2H8v-2z"/></svg></div>
+          <h3>Ficha interpretativa</h3>
+          <p>Informe de seis secciones en lenguaje de negocio: veredicto, ubicación, por qué conviene, qué hacer, puntos críticos y procedencia.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm2 9h8v2H8v-2zm0 4h6v2H8v-2z"/></svg></div>
+          <h3>Informe PDF A4</h3>
+          <p>La ficha se imprime en A4 desde el navegador y también se genera con Chrome headless. El ejemplo validado tiene 3 páginas y 118 KB.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4V4zm0 6h16v4H4v-4zm0 6h10v4H4v-4z"/></svg></div>
+          <h3>Catálogo de fuentes</h3>
+          <p>291 columnas documentadas, con dataset, fecha, licencia y diccionario. La API expone el catálogo y la procedencia de cada campo.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4zm0 2.2L6 7v5c0 3.9 2.6 6.7 6 8 3.4-1.3 6-4.1 6-8V7l-6-2.8z"/></svg></div>
+          <h3>ETL y auditoría</h3>
+          <p>15 pasos de ingesta, 71 comprobaciones de base y pruebas de robustez. Los datos crudos de 530 MB se procesan por CLI y no se versionan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FICHA ============ -->
+  <section class="section" id="ficha">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Ficha interpretativa</div>
+        <h2>Seis lecturas reales, una por rubro</h2>
+        <p>Estas fichas se generaron con la API original y se sirven como páginas estáticas. Ábrelas, recórrelas e imprímelas en A4.</p>
+      </div>
+      <div class="ficha-grid">
+        <div>
+          <div class="ficha-buttons">
+            <a class="ficha-btn" href="ficha.html?idmanzana=150122009000020&amp;rubro=gastronomia" target="_blank" rel="noopener"><span class="tag">Gastronomía</span><b>Miraflores</b><span>Ficha completa · A4</span></a>
+            <a class="ficha-btn" href="ficha.html?idmanzana=150131004000170&amp;rubro=salud" target="_blank" rel="noopener"><span class="tag">Salud</span><b>San Isidro</b><span>Ficha completa · A4</span></a>
+            <a class="ficha-btn" href="ficha.html?idmanzana=150140016000170&amp;rubro=alimentos" target="_blank" rel="noopener"><span class="tag">Alimentos</span><b>Santiago de Surco</b><span>Ficha completa · A4</span></a>
+            <a class="ficha-btn" href="ficha.html?idmanzana=150104004000260&amp;rubro=cuidado" target="_blank" rel="noopener"><span class="tag">Cuidado personal</span><b>Barranco</b><span>Ficha completa · A4</span></a>
+            <a class="ficha-btn" href="ficha.html?idmanzana=15013001200016D&amp;rubro=financiero" target="_blank" rel="noopener"><span class="tag">Financiero</span><b>San Borja</b><span>Ficha completa · A4</span></a>
+            <a class="ficha-btn" href="ficha.html?idmanzana=150114011000490&amp;rubro=automotriz" target="_blank" rel="noopener"><span class="tag">Automotriz</span><b>La Molina</b><span>Ficha completa · A4</span></a>
+          </div>
+          <div class="mt-10">
+            <a class="btn btn-outline btn-sm" href="assets/ficha-ejemplo.pdf" download>Descargar PDF de ejemplo</a>
+            <a class="btn btn-ghost btn-sm" href="ficha.html?idmanzana=150122008000060" target="_blank" rel="noopener">Lectura general</a>
+          </div>
+          <p class="small mt-10">Las fichas enlazan a la manzana real y a su rubro. El nombre del lugar cercano proviene de MINEDU, RENIPRESS u OpenStreetMap.</p>
+        </div>
+        <figure class="ficha-preview">
+          <img src="assets/07-ficha-completa.png" alt="Ficha interpretativa completa con las seis secciones y la procedencia de los datos" width="1200" height="2204" loading="lazy" decoding="async" />
+          <figcaption class="cap">Informe real de la manzana 150122009000020 en Miraflores · rubro Gastronomía.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO FUNCIONA ============ -->
+  <section class="section alt" id="como">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Cómo funciona</div>
+        <h2>De un dato crudo a una recomendación explicable</h2>
+        <p>El recorrido es siempre el mismo y deja rastro: cada señal se puede auditar hasta la tabla y la fórmula que la produjo.</p>
+      </div>
+      <div class="flow">
+        <div class="step"><div class="n">01 · Dato</div><h4>Fuentes oficiales</h4><p>INEI, CENEPRED, MINEDU, RENIPRESS, OpenStreetMap y OGIT.</p></div>
+        <div class="step"><div class="n">02 · Señal</div><h4>Indicadores</h4><p>Mercado, NSE, ecosistema, accesibilidad, demanda y competencia.</p></div>
+        <div class="step"><div class="n">03 · Lectura</div><h4>Índice IOC</h4><p>Percentiles 0–100 y ajuste por rubro con saturación y afinidad.</p></div>
+        <div class="step"><div class="n">04 · Decisión</div><h4>Ficha</h4><p>Veredicto, riesgos y recomendación en lenguaje de negocio.</p></div>
+        <div class="step"><div class="n">05 · Fuente</div><h4>Auditoría</h4><p>Procedencia de cada campo y comparadores del distrito.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERÍA ============ -->
+  <section class="section" id="galeria">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Capturas reales</div>
+        <h2>La interfaz, sin maquetas</h2>
+        <p>Estas imágenes se capturaron de la aplicación en ejecución, con la base de datos real y los datos de entrega.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="assets/02-manzanas-gastronomia.png" alt="Mapa de Miraflores con manzanas coloreadas por oportunidad" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Manzanas por oportunidad</b>Miraflores · rubro Gastronomía.</figcaption></figure>
+        <figure><img src="assets/01-home.png" alt="Vista inicial del mapa de Lima Metropolitana" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Vista inicial</b>Los 43 distritos sobre el mapa base.</figcaption></figure>
+        <figure><img src="assets/04-locales.png" alt="Capa de locales comerciales geolocalizados" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Locales comerciales</b>17.967 empresas geolocalizadas.</figcaption></figure>
+        <figure><img src="assets/03-manzanas-salud.png" alt="Manzanas coloreadas por oportunidad en salud" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Cambio de rubro</b>El mismo territorio, otra lectura.</figcaption></figure>
+        <figure><img src="assets/06-3d.png" alt="Vista 3D de edificios sobre el mapa" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Vista 3D</b>Edificios en extrusión y cámara inclinada.</figcaption></figure>
+        <figure><img src="assets/05-ficha-modal.png" alt="Ficha interpretativa abierta sobre el mapa" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Ficha en el mapa</b>El informe se abre sin salir del territorio.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECNOLOGÍA ============ -->
+  <section class="section alt" id="tecnologia">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Tecnología</div>
+        <h2>Simple de operar, exigente con los datos</h2>
+        <p>Sin frameworks de frontend ni dependencias de backend en producción. Node y Chrome solo se usan en las herramientas de verificación y PDF.</p>
+      </div>
+      <div class="tech-grid">
+        <div>
+          <div class="tech-list">
+            <span class="tech-chip">PHP 8.2+ nativo</span>
+            <span class="tech-chip">MySQL 5.7+ / MariaDB 10.4+</span>
+            <span class="tech-chip">MapLibre GL JS 3.6.2</span>
+            <span class="tech-chip">HTML5 + CSS3</span>
+            <span class="tech-chip">JavaScript vanilla</span>
+            <span class="tech-chip">Apache / LiteSpeed</span>
+            <span class="tech-chip">gzip + caché HTTP</span>
+            <span class="tech-chip">Chrome headless (PDF)</span>
+            <span class="tech-chip">Node.js 20 (tools)</span>
+            <span class="tech-chip">GitHub Actions</span>
+            <span class="tech-chip">ETL de 15 pasos</span>
+            <span class="tech-chip">22 tablas en el dump</span>
+          </div>
+          <p class="small mt-10">La aplicación es de solo lectura: no hay login, registro ni endpoints de escritura. La administración de datos es por CLI y la instalación es un asistente web con clave privada que se autodestruye.</p>
+        </div>
+        <div class="formula">
+          <b>Índice de oportunidad</b>
+          <code>ioc_base = 0,35·Mercado + 0,25·NSE<br>+ 0,20·Ecosistema + 0,20·Accesibilidad</code>
+          <code>ioc_rubro = clamp(0..100,<br>ioc_base − 30·sat + 12·afin·dem/100)</code>
+          <p class="hint">La competencia descuenta hasta 30 puntos. La demanda escolar bonifica hasta 12, escalada por afinidad: un colegio favorece a la comida, no a la venta de autos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUTOR ============ -->
+  <section class="author" id="autor">
+    <div class="wrap author-inner">
+      <div class="avatar">JH</div>
+      <div>
+        <h2>Jhosep Steeven Huamani García</h2>
+        <p>Autor y desarrollador · DEVIOZ Company · Proyecto académico UCV / EXPOTEC</p>
+      </div>
+      <div class="author-actions">
+        <a class="btn btn-outline" href="https://github.com/JhosepSteeven-Software-Engineer/GeoMetropolitano" target="_blank" rel="noopener">Repositorio personal</a>
+        <a class="btn btn-ghost" href="https://github.com/DeviozCompany/Proyectos/tree/main/Huamani_Jhosep-GeoMetropolitano" target="_blank" rel="noopener">Repositorio de la empresa</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 GeoMetropolitano · DEVIOZ Company · Jhosep Steeven Huamani García</span>
+    <span>Datos: INEI · CENEPRED · MINEDU · RENIPRESS · OpenStreetMap · OGIT/MML</span>
+    <a href="docs/documentacion.html" target="_blank" rel="noopener">Documentación completa ↗</a>
+  </div>
+</footer>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="js/config.js?v=20261201"></script>
+<script src="data/distritos.js?v=20261201"></script>
+<script src="js/showcase.js?v=1"></script>
+</body>
+</html>

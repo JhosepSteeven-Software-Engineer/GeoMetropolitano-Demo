@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Documentación completa · GeoMetropolitano</title>
+<meta name="description" content="Documentación técnica y funcional de GeoMetropolitano: arquitectura, datos, índice IOC, instalación, API y seguridad." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232c313f'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial' font-size='24' font-weight='700' fill='white'%3EGM%3C/text%3E%3Crect x='46' y='46' width='18' height='18' fill='%23e43540'/%3E%3C/svg%3E" />
+<style>
+:root{--ink:#2c313f;--ink2:#3a4150;--accent:#e43540;--paper:#f7f6f2;--surface:#fff;--muted:#6b7684;--line:#e4e2dc;--max:900px;--font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(44,49,63,.08)}
+.topbar .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;position:relative;overflow:hidden}
+.mark::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;background:var(--accent)}
+.topbar .spacer{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:8px;font-size:12.5px;font-weight:700;border:1px solid rgba(44,49,63,.22);color:var(--ink);background:#fff;text-decoration:none}
+.btn:hover{border-color:var(--ink);text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:#c92834}
+main{max-width:var(--max);margin:0 auto;padding:44px 24px 90px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(20,26,38,.08);padding:clamp(24px,4.4vw,56px)}
+.doc h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:-1.6px;line-height:1.08;margin:0 0 6px}
+.doc h2{font-size:clamp(22px,2.7vw,30px);letter-spacing:-.9px;margin:46px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.doc h2:first-of-type{margin-top:26px;border-top:0;padding-top:0}
+.doc h3{font-size:18px;letter-spacing:-.3px;margin:28px 0 8px}
+.doc h4{font-size:15px;margin:20px 0 6px}
+.doc p{margin:10px 0;color:var(--ink2)}
+.doc ul,.doc ol{margin:10px 0 14px 24px;color:var(--ink2)}
+.doc li{margin:4px 0}
+.doc blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--accent);background:#fbfaf7;border-radius:0 8px 8px 0;color:var(--muted)}
+.doc code{font-family:"SFMono-Regular",Consolas,monospace;font-size:.88em;background:#f0efe9;border:1px solid #e2e0d8;border-radius:5px;padding:1px 5px;color:#3a4150}
+.doc pre{background:var(--ink);color:#dfe3ea;border-radius:10px;padding:16px 18px;overflow:auto;margin:14px 0;font-size:12.5px;line-height:1.6}
+.doc pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;background:#fff}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:#f5f4ef;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.doc tr:nth-child(even) td{background:#fcfbf8}
+.doc hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.doc img{max-width:100%}
+.doc .mermaid{background:#fbfaf7;border:1px dashed #d8d5cd;color:var(--muted)}
+footer{max-width:var(--max);margin:0 auto;padding:0 24px 50px;color:var(--muted);font-size:12px}
+@media (max-width:640px){.doc{padding:22px 18px}.topbar .wrap{padding:0 16px}.topbar .btn span{display:none}}
+@media print{.topbar,footer{display:none}main{padding:0;max-width:none}.doc{border:0;box-shadow:none;padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">GM</span> GeoMetropolitano</a>
+    <span class="spacer"></span>
+    <a class="btn" href="GeoMetropolitano_Documentacion.md" download>Descargar Markdown</a>
+    <a class="btn btn-primary" href="../index.html">← Volver al mapa</a>
+  </div>
+</header>
+<main>
+  <article class="doc">
+<h1 id="geometropolitano">GeoMetropolitano</h1>
+<h2 id="documentacion-completa-del-proyecto">Documentación completa del proyecto</h2>
+<p><strong>Proyecto:</strong> GeoMetropolitano — Mapa de oportunidad comercial de Lima Metropolitana<br />
+<strong>Carpeta:</strong> <code>Huamani_Jhosep-GeoMetropolitano</code><br />
+<strong>Organización:</strong> DEVIOZ Company<br />
+<strong>Autor:</strong> Jhosep Steeven Huamani García<br />
+<strong>Contexto:</strong> Proyecto académico UCV / EXPOTEC, desarrollado para DEVIOZ Company<br />
+<strong>Versión del documento:</strong> 2026-12-03<br />
+<strong>Repositorio de la empresa:</strong> https://github.com/DeviozCompany/Proyectos/tree/main/Huamani_Jhosep-GeoMetropolitano<br />
+<strong>Repositorio de desarrollo:</strong> https://github.com/JhosepSteeven-Software-Engineer/GeoMetropolitano</p>
+<blockquote>
+<p>Documento de entrega. Describe el proyecto, su funcionamiento, instalación,<br />
+operación, seguridad y limitaciones. No contiene credenciales ni datos privados.</p>
+</blockquote>
+<hr />
+<h2 id="ficha-rapida">Ficha rápida</h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cobertura</td>
+<td>43 distritos de Lima Metropolitana</td>
+</tr>
+<tr>
+<td>Manzanas</td>
+<td>92.655 cargadas; 92.652 evaluadas por el modelo</td>
+</tr>
+<tr>
+<td>Locales</td>
+<td>17.967 empresas geolocalizadas</td>
+</tr>
+<tr>
+<td>Anclas</td>
+<td>53.756 servicios de proximidad</td>
+</tr>
+<tr>
+<td>Colegios</td>
+<td>~10.007 locales MINEDU/ESCALE</td>
+</tr>
+<tr>
+<td>Zonificación</td>
+<td>108.602 polígonos; 89.189 manzanas (96,3 %)</td>
+</tr>
+<tr>
+<td>Rubros</td>
+<td>6: cuidado, gastronomía, alimentos, salud, financiero y automotriz</td>
+</tr>
+<tr>
+<td>Índice</td>
+<td>IOC de 0 a 100, 4 dimensiones + ajuste por rubro</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>PHP 8.2, MySQL/MariaDB, MapLibre GL JS y JavaScript vanilla</td>
+</tr>
+<tr>
+<td>Entrega</td>
+<td>Código, esquema, dump comprimido y documentación</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="contenido">Contenido</h2>
+<ol>
+<li>Descripción y objetivo</li>
+<li>Tecnologías utilizadas</li>
+<li>Funcionamiento general (incluye diagrama Mermaid)</li>
+<li>Áreas principales</li>
+<li>Perfiles, permisos y conceptos clave</li>
+<li>Uso básico</li>
+<li>Requisitos</li>
+<li>Instalación paso a paso</li>
+<li>Rutas y endpoints</li>
+<li>Estructura del proyecto</li>
+<li>Configuración y seguridad</li>
+<li>Limitaciones y verificación</li>
+<li>Autor y contexto de la entrega</li>
+<li>Publicación y actualizaciones</li>
+<li>Validación de esta documentación</li>
+</ol>
+<hr />
+<h2 id="1-descripcion-y-objetivo">1. Descripción y objetivo</h2>
+<p>GeoMetropolitano es una aplicación web de análisis territorial para <strong>Lima<br />
+Metropolitana</strong>. Convierte los datos de <strong>43 distritos y 92.655 manzanas</strong> en un<br />
+índice de oportunidad comercial de 0 a 100 (<code>ioc_base</code>) y en una <strong>ficha<br />
+interpretativa</strong> que explica, en lenguaje de negocio, si un punto conviene o no<br />
+para un rubro determinado.</p>
+<p>No es un mapa de calor: es una cadena de explicación <strong>dato → señal → lectura →<br />
+recomendación → fuente</strong>. Cada número que aparece en la ficha puede rastrearse<br />
+hasta la tabla, la fórmula y el dataset que lo produjo.</p>
+<p>La plataforma permite:</p>
+<ul>
+<li>Explorar los 43 distritos de Lima Metropolitana sobre un mapa vectorial 2D/3D.</li>
+<li>Colorear las manzanas por <strong>oportunidad comercial</strong> del rubro seleccionado.</li>
+<li>Consultar población, locales, calidad de vivienda, accesibilidad y anclas<br />
+  cercanas de una manzana.</li>
+<li>Ver la <strong>zonificación vigente</strong> de la manzana y si el comercio está permitido,<br />
+  condicionado o prohibido.</li>
+<li>Abrir una <strong>ficha interpretativa</strong> de seis secciones, pensada para decidir.</li>
+<li>Imprimir o guardar la ficha en <strong>PDF A4</strong>.</li>
+<li>Auditar el cálculo: competencia, descuento, bono de demanda, comparadores y<br />
+  procedencia de cada campo.</li>
+<li>Repetir la ingesta de datos con un ETL de 15 pasos y verificar el resultado.</li>
+</ul>
+<h3 id="11-indice-de-oportunidad">1.1 Índice de oportunidad</h3>
+<p>El índice base combina cuatro dimensiones, cada una expresada en percentil 0–100:</p>
+<pre><code class="language-text">ioc_base = 0,35·Mercado + 0,25·NSE + 0,20·Ecosistema + 0,20·Accesibilidad
+</code></pre>
+<p>El ajuste por rubro es explícito y auditable:</p>
+<pre><code class="language-text">ioc_&lt;rubro&gt; = clamp(0..100, ioc_base − 30·sat_&lt;rubro&gt; + 12·afin_&lt;rubro&gt;·dem/100)
+</code></pre>
+<ul>
+<li><code>sat_&lt;rubro&gt;</code>: percentil de competidores <strong>activos</strong> del rubro dentro de la<br />
+  manzana. Descuenta hasta 30 puntos.</li>
+<li><code>dem</code>: percentil de alumnos de colegios MINEDU a <strong>≤300 m</strong> del centroide.<br />
+  Es población cautiva en horario escolar, no residentes ni flujo peatonal.</li>
+<li><code>afin_&lt;rubro&gt;</code>: gastronomía 1,00 · cuidado 0,60 · alimentos 0,50 · salud 0,35 ·<br />
+  financiero 0,20 · automotriz 0,05. El bono máximo es 12 puntos y se escala por<br />
+  afinidad: un colegio favorece la comida, no la venta de autos.</li>
+</ul>
+<p>La <strong>Accesibilidad</strong> cuenta anclas activas (salud, educación, transporte,<br />
+servicios, ocio, deporte y turismo) a <strong>≤500 m</strong> del centroide, también en<br />
+percentil.</p>
+<h3 id="12-que-no-es">1.2 Qué no es</h3>
+<ul>
+<li>No es un sistema en tiempo real: trabaja sobre cortes de datos fechados.</li>
+<li>No emite permisos municipales: la zonificación es referencial y debe<br />
+  verificarse con la municipalidad correspondiente.</li>
+<li>No mide flujo peatonal ni ventas: la demanda escolar es una aproximación.</li>
+<li>No usa los alquileres de Urbania para recomendar: esos datos son<br />
+  demostrativos y se documentan solo como límite.</li>
+</ul>
+<hr />
+<h2 id="2-tecnologias-utilizadas">2. Tecnologías utilizadas</h2>
+<table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Función en el proyecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PHP 8.2+ nativo</strong></td>
+<td>API JSON, instalador, ETL y utilidades. Sin Laravel, Symfony ni Composer en producción.</td>
+</tr>
+<tr>
+<td><strong>MySQL 5.7+ / MariaDB 10.4+</strong></td>
+<td>Base de datos InnoDB con columnas <code>GEOMETRY</code>, índices espaciales y <code>ST_AsGeoJSON</code>.</td>
+</tr>
+<tr>
+<td><strong>HTML5, CSS3 y JavaScript vanilla</strong></td>
+<td>Interfaz sin frameworks JS ni build de frontend.</td>
+</tr>
+<tr>
+<td><strong>MapLibre GL JS 3.6.2</strong></td>
+<td>Motor WebGL del mapa, capas vectoriales, 3D de edificios y popups.</td>
+</tr>
+<tr>
+<td><strong>CARTO Voyager / OpenFreeMap</strong></td>
+<td>Estilo base del mapa y respaldo si CARTO no responde.</td>
+</tr>
+<tr>
+<td><strong>gzip + cabeceras HTTP</strong></td>
+<td>Compresión de respuestas grandes y caché pública de 600 s.</td>
+</tr>
+<tr>
+<td><strong>Apache / LiteSpeed + <code>.htaccess</code></strong></td>
+<td>Endurecimiento, bloqueo de carpetas sensibles y revalidación de assets.</td>
+</tr>
+<tr>
+<td><strong>PHP CLI</strong></td>
+<td>ETL de 15 pasos (<code>tools/importar.php</code>) y auditoría de robustez.</td>
+</tr>
+<tr>
+<td><strong>Node.js 20 (solo herramientas)</strong></td>
+<td>Verificación de API, interfaz y PDF; no es necesario para servir la app.</td>
+</tr>
+<tr>
+<td><strong>Chrome headless + CDP</strong></td>
+<td>Generación del PDF A4 con <code>Page.printToPDF</code>, sin librerías externas.</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td><code>php -l</code>, <code>node --check</code>, arranque del CLI y carga de <code>db/schema.sql</code> en MariaDB 10.4.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota:</strong> la aplicación es 100 % PHP + HTML/CSS/JS. Node solo se usa en<br />
+<code>tools/</code> para las pruebas y el PDF; el hosting no necesita Node ni cron.</p>
+</blockquote>
+<hr />
+<h2 id="3-funcionamiento-general">3. Funcionamiento general</h2>
+<h3 id="31-cadena-de-datos">3.1 Cadena de datos</h3>
+<ol>
+<li><strong>Fuentes en crudo</strong> (<code>stratos/</code>, <code>censo/</code>, <code>vias/</code>, <code>anclas/</code>, <code>uso/</code>): INEI,<br />
+   CENEPRED, RENIPRESS, OpenStreetMap, MINEDU/ESCALE y OGIT/MML. No se versionan<br />
+   porque pesan ~530 MB y son re-descargables.</li>
+<li><strong>ETL</strong> (<code>tools/importar.php</code>): 15 pasos que crean el esquema, cargan<br />
+   distritos, manzanas, vías, negocios, rubros, anclas, censo, uso de suelo,<br />
+   indicadores, scoring, catálogo y auditoría.</li>
+<li><strong>Feature store</strong>: <code>manzana_indicador</code> (41 columnas) y <code>manzana_score</code><br />
+   (26 columnas) concentran todo lo que la API necesita por manzana.</li>
+<li><strong>API</strong> (<code>api/index.php</code>): responde JSON con CORS abierto, gzip y caché.</li>
+<li><strong>UI</strong> (<code>index.html</code>, <code>js/app.js</code>, <code>css/app.css</code>): mapa, capas, paneles,<br />
+   popups y ficha.</li>
+</ol>
+<p>Pasos del ETL:</p>
+<pre><code class="language-text">esquema → distritos → manzanas → vias → negocio → rubros → osm → empresa
+→ censo → anclas → uso → indicadores → scoring → catalogo → auditoria
+</code></pre>
+<h3 id="32-diagrama-de-flujo">3.2 Diagrama de flujo</h3>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;Fuentes crudas&lt;br/&gt;INEI · CENEPRED · MINEDU · RENIPRESS · OSM · OGIT&quot;] --&gt; B[&quot;ETL&lt;br/&gt;tools/importar.php (15 pasos)&quot;]
+    B --&gt; C[&quot;MySQL / MariaDB&lt;br/&gt;22 tablas&quot;]
+    C --&gt; D[&quot;API JSON&lt;br/&gt;api/index.php&quot;]
+    D --&gt; E[&quot;Mapa 2D/3D&lt;br/&gt;index.html + js/app.js&quot;]
+    E --&gt; F[&quot;Ficha interpretativa&lt;br/&gt;js/ficha.js&quot;]
+    F --&gt; G[&quot;PDF A4&lt;br/&gt;ficha.html o reporte_pdf.mjs&quot;]
+    C --&gt; H[&quot;Catálogo y diccionario&lt;br/&gt;api/?action=fuentes&quot;]
+</code></pre>
+<h3 id="33-flujo-de-uso">3.3 Flujo de uso</h3>
+<ol>
+<li>El usuario abre la aplicación y el mapa carga los 43 distritos.</li>
+<li>Selecciona un distrito (o lo busca por dirección) y enciende la capa de<br />
+<strong>manzanas por oportunidad</strong> o la de <strong>locales comerciales</strong>.</li>
+<li>Elige un <strong>rubro</strong> en la barra superior. La capa se recolorea con<br />
+<code>ioc_&lt;rubro&gt;</code> y descuenta la competencia activa.</li>
+<li>Hace clic en una manzana: ve población, locales del entorno, calidad de<br />
+   vivienda, accesibilidad, anclas cercanas y zonificación.</li>
+<li>Pulsa <strong>«Ver ficha completa →»</strong> y recibe un informe de seis secciones.</li>
+<li>Imprime o guarda la ficha en PDF A4.</li>
+<li>Si necesita auditar, consulta la API (<code>ficha</code>, <code>scoring</code>, <code>fuentes</code>) o el<br />
+   catálogo de columnas.</li>
+</ol>
+<h3 id="34-ficha-interpretativa">3.4 Ficha interpretativa</h3>
+<p>El endpoint <code>api/?action=ficha&amp;idmanzana=&lt;id&gt;[&amp;secuencia=1][&amp;rubro=...]</code><br />
+devuelve un único payload con dos capas:</p>
+<ul>
+<li><strong>Lectura de negocio</strong>: <code>lugar</code> (nombre real tomado de MINEDU, RENIPRESS u<br />
+  OpenStreetMap), <code>vial</code> (vía de referencia), <code>puntos_criticos</code> (los mismos<br />
+  cinco del panel) y <code>relato</code> (veredicto, ubicación, cuatro señales,<br />
+  recomendación y riesgos).</li>
+<li><strong>Auditoría</strong>: <code>ficha</code>, <code>comparacion</code>, <code>entorno</code>, <code>procedencia</code> y <code>metodo</code><br />
+  conservan todos los números, fórmulas y fuentes.</li>
+</ul>
+<p>La ficha tiene seis secciones: veredicto; dónde está el punto; por qué conviene<br />
+o no; qué hacer ahora; puntos críticos del distrito; y procedencia de los datos.<br />
+Las distancias se expresan con palabras («a pocos pasos», «a una cuadra») y el<br />
+cuerpo principal no muestra decimales ni fórmulas.</p>
+<p>Dos vistas comparten el mismo renderizador (<code>js/ficha.js</code>):</p>
+<ul>
+<li><code>#fichaLugar</code> en <code>index.html</code>: modal cerrable con Esc, con enlace al informe<br />
+  autónomo e impresión/PDF.</li>
+<li><code>ficha.html?idmanzana=&lt;id&gt;&amp;rubro=&lt;rubro&gt;</code>: página imprimible con <code>@media
+  print</code> en A4 (<code>css/ficha.css</code>), sin dependencias del mapa.</li>
+<li><code>node tools/reporte_pdf.mjs &lt;id&gt; [rubro] [salida.pdf]</code>: PDF vía Chrome<br />
+  headless. La salida de prueba para San Isidro es un PDF 1.4 de 3 páginas A4<br />
+  (~131 KB) con las seis secciones y la procedencia completa.</li>
+</ul>
+<h3 id="35-rendimiento">3.5 Rendimiento</h3>
+<ul>
+<li>La API sirve con <strong>gzip</strong> las respuestas de más de 1 KB: el GeoJSON de un<br />
+  distrito baja de ~1,9 MB a ~274 KB.</li>
+<li><code>Cache-Control: public, max-age=600</code> porque la base solo cambia con una<br />
+  importación.</li>
+<li>Las importaciones masivas usan transacciones: <code>anclas</code> tarda ~8 s en vez de<br />
+  ~130 s.</li>
+<li>Overpass y el padrón MINEDU se cachean <strong>7 días</strong> en <code>anclas/.cache-*.json</code> y<br />
+  son reanudables por distrito.</li>
+<li>La consulta de zonificación de un punto (<code>api/?action=uso&amp;lat=&amp;lng=</code>) tarda<br />
+  ~6 ms porque el <code>MBRContains</code> va solo en la subconsulta y aprovecha el índice<br />
+  espacial.</li>
+</ul>
+<hr />
+<h2 id="4-areas-principales">4. Áreas principales</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Capacidades disponibles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mapa y capas</strong></td>
+<td>Mapa vectorial 2D/3D, etiquetas, edificios, distritos, manzanas y locales; capas encendidas por filtro.</td>
+</tr>
+<tr>
+<td><strong>Distritos</strong></td>
+<td>43 distritos, búsqueda por dirección, panel con manzanas, locales y Top 5 de oportunidades.</td>
+</tr>
+<tr>
+<td><strong>Manzanas</strong></td>
+<td>Polígonos con estrato, población, vivienda, accesibilidad, demanda y uso de suelo.</td>
+</tr>
+<tr>
+<td><strong>Locales comerciales</strong></td>
+<td>17.967 empresas geolocalizadas, filtros por giro, zona y precisión de coordenada.</td>
+</tr>
+<tr>
+<td><strong>Oportunidad por rubro</strong></td>
+<td>Seis rubros (cuidado, gastronomía, alimentos, salud, financiero, automotriz) con índice ajustado por competencia y demanda.</td>
+</tr>
+<tr>
+<td><strong>Ficha interpretativa</strong></td>
+<td>Informe de seis secciones para decidir, con nombres reales, vía de referencia y cinco puntos críticos.</td>
+</tr>
+<tr>
+<td><strong>Informe PDF</strong></td>
+<td>Página imprimible A4 y generación con Chrome headless.</td>
+</tr>
+<tr>
+<td><strong>Catálogo de fuentes</strong></td>
+<td><code>api/?action=fuentes</code>: estado, filas, fecha, licencia y diccionario de las 291 columnas del modelo.</td>
+</tr>
+<tr>
+<td><strong>Padrón MINEDU</strong></td>
+<td>10.007 locales activos con alumnos, docentes y secciones (<code>minedu_local</code>).</td>
+</tr>
+<tr>
+<td><strong>Zonificación</strong></td>
+<td>108.602 polígonos de uso de suelo y permiso de comercio en 89.189 manzanas (96,3 %).</td>
+</tr>
+<tr>
+<td><strong>ETL y auditoría</strong></td>
+<td>15 pasos de ingesta, 71 comprobaciones de base y pruebas de robustez.</td>
+</tr>
+<tr>
+<td><strong>Instalación</strong></td>
+<td>Instalador web para hosting con clave privada, importación reanudable y autodestrucción.</td>
+</tr>
+<tr>
+<td><strong>Verificación</strong></td>
+<td>154 comprobaciones de API + 68 de interfaz + puerta <code>f7</code> de punta a punta.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-perfiles-permisos-y-conceptos-clave">5. Perfiles, permisos y conceptos clave</h2>
+<p>GeoMetropolitano <strong>no tiene cuentas de usuario ni login</strong>. La interfaz y la API<br />
+son de <strong>solo lectura</strong> y no contienen datos personales. Esto es deliberado: el<br />
+producto es un tablero analítico público, no un sistema transaccional.</p>
+<table>
+<thead>
+<tr>
+<th>Perfil</th>
+<th>Acceso principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Visitante / analista de negocio</strong></td>
+<td>Abre el mapa, consulta distritos, manzanas, fichas y PDF. No necesita registro.</td>
+</tr>
+<tr>
+<td><strong>Administrador de datos</strong></td>
+<td>Ejecuta el ETL, importa el dump y corre las verificaciones por CLI. Requiere acceso al servidor y a la base.</td>
+</tr>
+<tr>
+<td><strong>Instalador</strong></td>
+<td>Usa <code>instalar.php</code> una sola vez con la <strong>clave privada</strong> de <code>db/CLAVE.txt</code>. La clave no se versiona.</td>
+</tr>
+<tr>
+<td><strong>Desarrollador</strong></td>
+<td>Modifica el código, ejecuta <code>tools/</code> y la integración continua. No tiene un panel de administración web.</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas de acceso:</p>
+<ul>
+<li>La UI y la API solo <strong>leen</strong>; no hay endpoints de escritura, borrado ni carga.</li>
+<li>Las escrituras ocurren únicamente por <strong>CLI</strong> (<code>tools/importar.php</code>) o por el<br />
+<strong>instalador</strong>, que se autodestruye al terminar.</li>
+<li><code>config/conexion.php</code> guarda las credenciales y nunca se sirve por HTTP.</li>
+<li><code>db/CLAVE.txt</code>, <code>config/conexion.php</code>, <code>instalado.lock</code> e <code>INSTALACION.md</code><br />
+  están bloqueados por <code>.htaccess</code> y/o excluidos de Git.</li>
+<li><strong>No existe panel administrativo web.</strong> La administración de datos es por CLI<br />
+  (<code>tools/importar.php</code>) y la instalación es por <code>instalar.php</code>.</li>
+</ul>
+<h3 id="51-estados-y-niveles-de-dato">5.1 Estados y niveles de dato</h3>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>confianza = alta</code></td>
+<td>Manzana con censo completo; el índice usa las cuatro dimensiones.</td>
+</tr>
+<tr>
+<td><code>confianza = baja</code></td>
+<td>Manzana sin censo; el índice se renormaliza con Ecosistema + Accesibilidad y no inventa población.</td>
+</tr>
+<tr>
+<td><code>uso_comercio = 0</code></td>
+<td>Comercio no permitido en la zonificación.</td>
+</tr>
+<tr>
+<td><code>uso_comercio = 1</code></td>
+<td>Comercio condicionado; requiere revisión municipal.</td>
+</tr>
+<tr>
+<td><code>uso_comercio = 2</code></td>
+<td>Comercio de pleno derecho según la capa OGIT.</td>
+</tr>
+<tr>
+<td><code>oportunidad &lt; 0,7</code></td>
+<td>Alta (poca competencia relativa).</td>
+</tr>
+<tr>
+<td><code>oportunidad 0,7–1,3</code></td>
+<td>Media.</td>
+</tr>
+<tr>
+<td><code>oportunidad &gt; 1,3</code></td>
+<td>Baja (rubro muy atendido).</td>
+</tr>
+<tr>
+<td><code>pip = 1</code></td>
+<td>Centroide dentro del distrito declarado.</td>
+</tr>
+<tr>
+<td><code>pip = 2</code></td>
+<td>Borde: el polígono toca su distrito.</td>
+</tr>
+<tr>
+<td><code>pip = 3</code></td>
+<td>Centroide en otro distrito de Lima.</td>
+</tr>
+<tr>
+<td><code>pip = 4</code></td>
+<td>Fuera de Lima Metropolitana.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-conceptos-clave">5.2 Conceptos clave</h3>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Qué significa en este sistema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Manzana</strong></td>
+<td>Unidad territorial mínima del análisis. Cada fila de <code>manzana</code> tiene un polígono, un distrito, un estrato y un identificador <code>idmanzana</code>.</td>
+</tr>
+<tr>
+<td><strong>Estrato</strong></td>
+<td>Nivel socioeconómico de la manzana (1 = menor, 5 = mayor), tomado de INEI 2020.</td>
+</tr>
+<tr>
+<td><strong>IOC</strong></td>
+<td>Índice de Oportunidad Comercial de 0 a 100. <code>ioc_base</code> combina Mercado, NSE, Ecosistema y Accesibilidad; <code>ioc_&lt;rubro&gt;</code> aplica competencia y demanda.</td>
+</tr>
+<tr>
+<td><strong>Percentil</strong></td>
+<td>Posición relativa de un valor dentro de Lima (0 = el más bajo, 100 = el más alto). Evita comparar unidades distintas.</td>
+</tr>
+<tr>
+<td><strong>Mercado</strong></td>
+<td>Componente del índice que resume la actividad comercial y la población del entorno.</td>
+</tr>
+<tr>
+<td><strong>NSE</strong></td>
+<td>Componente socioeconómico derivado del estrato de la manzana.</td>
+</tr>
+<tr>
+<td><strong>Ecosistema</strong></td>
+<td>Componente que mide la vitalidad del entorno comercial (locales, giros y servicios).</td>
+</tr>
+<tr>
+<td><strong>Accesibilidad</strong></td>
+<td>Componente que mide anclas activas a ≤500 m del centroide.</td>
+</tr>
+<tr>
+<td><strong>Ancla</strong></td>
+<td>Servicio de proximidad geolocalizado: salud (RENIPRESS), educación, transporte, servicios, ocio, deporte o turismo (OpenStreetMap).</td>
+</tr>
+<tr>
+<td><strong>Demanda</strong></td>
+<td>Percentil de alumnos de colegios MINEDU a ≤300 m. Es población cautiva en horario escolar, no flujo peatonal.</td>
+</tr>
+<tr>
+<td><strong>Saturación</strong></td>
+<td>Percentil de competidores activos del rubro dentro de la manzana. Se usa como descuento de hasta 30 puntos.</td>
+</tr>
+<tr>
+<td><strong>Afinidad</strong></td>
+<td>Peso de 0 a 1 que indica cuánto favorece la demanda escolar a cada rubro (gastronomía 1,00 … automotriz 0,05).</td>
+</tr>
+<tr>
+<td><strong>Rubro</strong></td>
+<td>Categoría comercial del selector: cuidado, gastronomía, alimentos, salud, financiero o automotriz.</td>
+</tr>
+<tr>
+<td><strong>Zonificación</strong></td>
+<td>Capa oficial de uso de suelo de la OGIT. <code>uso_comercio</code> resume si el comercio está prohibido (0), condicionado (1) o permitido (2).</td>
+</tr>
+<tr>
+<td><strong>Confianza</strong></td>
+<td><code>alta</code> si la manzana tiene censo; <code>baja</code> si no lo tiene y el índice se renormaliza sin inventar población.</td>
+</tr>
+<tr>
+<td><strong>PIP</strong></td>
+<td>Posición de la manzana respecto de su distrito: dentro, borde, otro distrito de Lima o fuera de Lima.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-uso-basico">6. Uso básico</h2>
+<h3 id="visitante-analista">Visitante / analista</h3>
+<ol>
+<li>Abrir <code>index.html</code> en el navegador (local) o la URL publicada.</li>
+<li>Elegir un distrito en el selector o buscar una dirección.</li>
+<li>Encender <strong>Manzanas por oportunidad</strong> o <strong>Locales comerciales</strong>.</li>
+<li>Seleccionar un <strong>rubro</strong> para recolorear por <code>ioc_&lt;rubro&gt;</code>.</li>
+<li>Hacer clic en una manzana y revisar el popup.</li>
+<li>Pulsar <strong>«Ver ficha completa →»</strong> para leer el informe.</li>
+<li>Usar <strong>Imprimir / guardar PDF</strong> o abrir <code>ficha.html</code> para el A4.</li>
+</ol>
+<h3 id="administrador-de-datos">Administrador de datos</h3>
+<pre><code class="language-bash"># Desde la raíz del proyecto
+php tools/importar.php esquema      # crear tablas (--recrear para limpiar)
+php tools/importar.php anclas       # RENIPRESS + OSM + padrón MINEDU
+php tools/importar.php uso          # zonificación OGIT
+php tools/importar.php indicadores  # feature store + demanda MINEDU a 300 m
+php tools/importar.php scoring      # ioc_base 4D + ajuste por rubro
+php tools/importar.php catalogo     # fuentes + diccionario de datos
+php tools/importar.php auditoria    # 71 comprobaciones
+</code></pre>
+<h3 id="desarrollador">Desarrollador</h3>
+<pre><code class="language-bash">node tools/api-check.mjs   # 154 comprobaciones de la API
+node tools/verify.mjs      # 68 comprobaciones de la interfaz
+node tools/f7.mjs          # API + interfaz + PDF, de punta a punta
+php tools/robustez.php     # sensibilidad de pesos, TOP-N y demanda
+node tools/reporte_pdf.mjs 150131001000010 gastronomia ficha.pdf
+</code></pre>
+<hr />
+<h2 id="7-requisitos-para-instalacion-local">7. Requisitos para instalación local</h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Valor mínimo / nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PHP</td>
+<td>8.2 o superior con <code>mysqli</code>, <code>json</code>, <code>zlib</code> y <code>mbstring</code></td>
+</tr>
+<tr>
+<td>MySQL / MariaDB</td>
+<td>5.7+ / 10.4+ con InnoDB y funciones espaciales</td>
+</tr>
+<tr>
+<td>Servidor web</td>
+<td>Apache o LiteSpeed con <code>.htaccess</code> y <code>Options -Indexes</code></td>
+</tr>
+<tr>
+<td>Espacio</td>
+<td>~120 MB para la app + base de datos instalada</td>
+</tr>
+<tr>
+<td>Navegador</td>
+<td>Chrome, Edge o Firefox modernos (WebGL)</td>
+</tr>
+<tr>
+<td>Opcional</td>
+<td>Node.js 20 y Chrome/Chromium para las verificaciones y el PDF</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Dump <code>db/geometropolitano.sql.gz</code> o las carpetas crudas para el ETL</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Sin Node ni Chrome la aplicación funciona igual; solo se pierden las<br />
+verificaciones automáticas y la generación de PDF por CLI.</p>
+</blockquote>
+<hr />
+<h2 id="8-instalacion-paso-a-paso">8. Instalación paso a paso</h2>
+<h3 id="81-preparar-xampp-lampp">8.1 Preparar XAMPP / LAMPP</h3>
+<ol>
+<li>Instalar XAMPP (Windows) o LAMPP (Linux) y arrancar <strong>Apache</strong> y <strong>MySQL</strong>.</li>
+<li>Copiar el proyecto a:</li>
+</ol>
+<p><code>text
+   C:\xampp\htdocs\GeoMetropolitano        (Windows)
+   /opt/lampp/htdocs/GeoMetropolitano      (Linux)</code></p>
+<ol start="3">
+<li>Verificar que Apache permita <code>.htaccess</code> (<code>AllowOverride All</code>).</li>
+</ol>
+<h3 id="82-crear-la-base-de-datos">8.2 Crear la base de datos</h3>
+<p>Desde phpMyAdmin o la consola de MySQL:</p>
+<pre><code class="language-sql">CREATE DATABASE geometropolitano
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+</code></pre>
+<h3 id="83-opcion-a-importar-el-dump-rapido">8.3 Opción A · Importar el dump (rápido)</h3>
+<p>El dump ya contiene las 22 tablas y los datos de entrega (≈50 MB comprimido,<br />
+≈142 MB descomprimido):</p>
+<pre><code class="language-bash">gunzip &lt; db/geometropolitano.sql.gz | mysql -u root -p geometropolitano
+</code></pre>
+<p>También puede importarse con phpMyAdmin (fichero <code>.gz</code>).</p>
+<h3 id="84-opcion-b-ejecutar-el-etl-desde-fuentes-crudas">8.4 Opción B · Ejecutar el ETL (desde fuentes crudas)</h3>
+<p>Requiere las carpetas <code>censo/</code>, <code>stratos/</code>, <code>vias/</code>, <code>anclas/</code> y <code>uso/</code> con los<br />
+datos originales (no versionados, ~530 MB):</p>
+<pre><code class="language-bash">php tools/importar.php esquema
+php tools/importar.php anclas
+php tools/importar.php uso
+php tools/importar.php indicadores
+php tools/importar.php scoring
+php tools/importar.php catalogo
+php tools/importar.php auditoria
+</code></pre>
+<h3 id="85-configurar-la-conexion">8.5 Configurar la conexión</h3>
+<p>Si se usa el usuario/clave por defecto de XAMPP, no hace falta nada. Si no,<br />
+crear <code>config/conexion.php</code> (nunca se versiona):</p>
+<pre><code class="language-php">&lt;?php
+return [
+    'host'    =&gt; 'localhost',
+    'puerto'  =&gt; 3306,
+    'base'    =&gt; 'geometropolitano',
+    'usuario' =&gt; 'root',
+    'clave'   =&gt; 'TU_CONTRASENA',
+    'url'     =&gt; 'http://localhost/GeoMetropolitano',
+];
+</code></pre>
+<h3 id="86-abrir-y-verificar">8.6 Abrir y verificar</h3>
+<pre><code class="language-text">http://localhost/GeoMetropolitano/
+http://localhost/GeoMetropolitano/api/?action=salud
+</code></pre>
+<p>La segunda URL debe responder JSON con <code>"ok": true</code>, el nombre de la base y los<br />
+conteos de distritos, manzanas, empresas y anclas.</p>
+<h3 id="87-instalacion-en-hosting-hostinger-litespeed">8.7 Instalación en hosting (Hostinger / LiteSpeed)</h3>
+<p>La guía detallada está en <a href="INSTALACION.md"><code>INSTALACION.md</code></a>. Resumen:</p>
+<ol>
+<li>Subir el ZIP completo a <code>public_html/GeoMetropolitano/</code> y extraerlo.</li>
+<li>Crear una base MySQL <strong>vacía</strong> y anotar host, nombre, usuario y clave.</li>
+<li>Abrir <code>https://TU-DOMINIO/GeoMetropolitano/instalar.php</code>.</li>
+<li>Introducir la <strong>clave privada</strong> de <code>db/CLAVE.txt</code> y los datos de la base.</li>
+<li>Importar el dump con la barra de progreso (reanudable).</li>
+<li>Finalizar: el instalador escribe <code>config/conexion.php</code>, crea<br />
+<code>instalado.lock</code>, verifica los conteos y <strong>se autodestruye</strong>.</li>
+<li>Comprobar la portada y <code>api/?action=salud</code>.</li>
+</ol>
+<blockquote>
+<p>El instalador <strong>nunca sobrescribe</strong> una base con tablas: responde <code>409</code> a<br />
+propósito. La clave privada no se versiona; se entrega por un canal aparte.</p>
+</blockquote>
+<h3 id="88-demostracion-local">8.8 Demostración local</h3>
+<p>No hay una URL de demostración pública dentro de este repositorio. La demo se<br />
+prepara en local con el dump de entrega:</p>
+<ol>
+<li>Importar <code>db/geometropolitano.sql.gz</code> (sección 8.3).</li>
+<li>Abrir <code>http://localhost/GeoMetropolitano/</code>.</li>
+<li>Recorrer: distrito → rubro → clic en manzana → ficha → PDF.</li>
+<li>Usar <code>ficha.html?idmanzana=150131001000010&amp;rubro=gastronomia</code> como ejemplo<br />
+   de informe imprimible.</li>
+</ol>
+<p>El dump contiene los datos de entrega. Los alquileres de Urbania que aparecen<br />
+en el modelo son <strong>demostrativos</strong> y no se usan para recomendar. Si más adelante<br />
+se publica una URL de demo, debe añadirse aquí y en <code>INSTALACION.md</code>.</p>
+<hr />
+<h2 id="9-rutas-principales-de-ejecucion">9. Rutas principales de ejecución</h2>
+<table>
+<thead>
+<tr>
+<th>Pantalla / recurso</th>
+<th>URL local</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mapa principal</td>
+<td><code>http://localhost/GeoMetropolitano/</code> o <code>/index.html</code></td>
+</tr>
+<tr>
+<td>Ficha imprimible</td>
+<td><code>/ficha.html?idmanzana=150131001000010&amp;rubro=gastronomia</code></td>
+</tr>
+<tr>
+<td>Ayuda de la API</td>
+<td><code>/api/?action=ayuda</code></td>
+</tr>
+<tr>
+<td>Salud de la API</td>
+<td><code>/api/?action=salud</code></td>
+</tr>
+<tr>
+<td>Catálogo de fuentes</td>
+<td><code>/api/?action=fuentes</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="91-endpoints-de-la-api">9.1 Endpoints de la API</h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Parámetros</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>salud</code></td>
+<td>—</td>
+<td>Estado de la BD, conteos, rubros y última importación.</td>
+</tr>
+<tr>
+<td><code>distritos</code></td>
+<td>—</td>
+<td>Los 43 distritos sin geometría.</td>
+</tr>
+<tr>
+<td><code>distritos_geojson</code></td>
+<td>—</td>
+<td><code>FeatureCollection</code> de los 43 distritos.</td>
+</tr>
+<tr>
+<td><code>manzanas_geojson</code></td>
+<td><code>ubigeo</code>, <code>real</code>, <code>estrato</code></td>
+<td>Manzanas del distrito con indicadores y score.</td>
+</tr>
+<tr>
+<td><code>empresas_geojson</code></td>
+<td><code>ubigeo</code>, <code>giro</code>, <code>zona</code>, <code>real</code>, <code>rubro</code></td>
+<td>Locales; con <code>rubro</code>, polígono + margen de 100 m.</td>
+</tr>
+<tr>
+<td><code>resumen</code></td>
+<td><code>ubigeo</code></td>
+<td>Población, manzanas y empresas del distrito.</td>
+</tr>
+<tr>
+<td><code>indicadores</code></td>
+<td><code>ubigeo</code></td>
+<td>Capa analítica agregada por estrato.</td>
+</tr>
+<tr>
+<td><code>scoring</code></td>
+<td><code>ubigeo</code>, <code>rubro</code></td>
+<td>Índice de oportunidad por estrato.</td>
+</tr>
+<tr>
+<td><code>fuentes</code></td>
+<td>—</td>
+<td>Catálogo de datasets y diccionario de columnas.</td>
+</tr>
+<tr>
+<td><code>minedu</code></td>
+<td><code>ubigeo</code></td>
+<td>Alumnos/docentes por local y distrito.</td>
+</tr>
+<tr>
+<td><code>saturacion</code></td>
+<td><code>ubigeo</code> o <code>idmanzana</code> + <code>secuencia</code> + <code>rubro</code></td>
+<td>Entorno, competidores y oportunidad.</td>
+</tr>
+<tr>
+<td><code>ficha</code></td>
+<td><code>idmanzana</code>, <code>secuencia</code>, <code>rubro</code></td>
+<td>Informe completo + auditoría.</td>
+</tr>
+<tr>
+<td><code>uso</code></td>
+<td><code>lat</code>+<code>lng</code>, <code>idmanzana</code> o <code>ubigeo</code></td>
+<td>Zonificación y permiso de comercio.</td>
+</tr>
+<tr>
+<td><code>ayuda</code></td>
+<td>—</td>
+<td>Lista de endpoints, rubros y notas.</td>
+</tr>
+</tbody>
+</table>
+<p>Radios de entorno por rubro: gastronomía 600 m · salud 500 m · alimentos 500 m ·<br />
+cuidado 400 m · automotriz 800 m · financiero 1200 m · otros 400 m · sin rubro<br />
+400 m.</p>
+<hr />
+<h2 id="10-estructura-del-proyecto">10. Estructura del proyecto</h2>
+<pre><code class="language-text">GeoMetropolitano/
+├── index.html                 # Mapa principal y modal de la ficha
+├── ficha.html                 # Informe imprimible A4
+├── instalar.php               # Instalador web para hosting (se autodestruye)
+├── .htaccess                  # Endurecimiento Apache/LiteSpeed
+├── api/
+│   └── index.php              # API JSON (14 acciones, CORS, gzip, caché)
+├── config/
+│   ├── .htaccess              # 403 para credenciales
+│   └── conexion.php           # Credenciales (NO se versiona)
+├── css/
+│   ├── app.css                # Interfaz del mapa
+│   └── ficha.css              # Estilos de ficha y @media print A4
+├── js/
+│   ├── config.js              # Identidad, cámara, rangos, rubros y API
+│   ├── app.js                 # Mapa, capas, paneles, popups y 3D
+│   └── ficha.js               # Renderizador único de la ficha
+├── data/
+│   ├── lima.geojson           # Geometría de los 43 distritos
+│   └── distritos.js           # Catálogo liviano para el selector
+├── db/
+│   ├── .htaccess              # 403 para dumps
+│   ├── schema.sql             # 13 tablas base (CI)
+│   └── geometropolitano.sql.gz# Dump de entrega (22 tablas)
+├── tools/
+│   ├── importar.php           # ETL de 15 pasos
+│   ├── api-check.mjs          # 154 comprobaciones de API
+│   ├── verify.mjs             # 68 comprobaciones de interfaz
+│   ├── f7.mjs                 # Puerta completa API + UI + PDF
+│   ├── robustez.php           # Sensibilidad y TOP-N
+│   ├── reporte_pdf.mjs        # PDF A4 vía Chrome headless
+│   ├── clave.php              # Genera el hash de la clave privada
+│   └── publicar_devioz.sh     # Sincroniza con el repo de la empresa
+├── .github/workflows/ci.yml   # CI: sintaxis, CLI y esquema en MariaDB
+├── README.md                  # Este documento
+├── INSTALACION.md             # Guía de hosting
+├── DIFUSION.md                # Contexto y kit de difusión
+├── EXPOSICION_EXPOTEC.md      # Guion de exposición
+├── PLAN_FICHA_NEGOCIO.md      # Plan de la ficha interpretativa
+├── MAÑANA.md                  # Bitácora de decisiones y números
+└── Cronograma_Proyecto_UCV.xlsx
+</code></pre>
+<p><strong>No versionados</strong> (<code>.gitignore</code>): <code>censo/</code>, <code>stratos/</code>, <code>vias/</code>, <code>anclas/</code>,<br />
+<code>uso/</code>, <code>config/conexion.php</code>, <code>db/CLAVE.txt</code>, <code>db/geometropolitano.sql</code>,<br />
+<code>hostinger/</code>, <code>instalado.lock</code>, <code>*.zip</code>, <code>*.log</code> y <code>node_modules/</code>.</p>
+<p><strong>Tablas del dump (22):</strong> <code>distrito</code>, <code>manzana</code>, <code>via</code>, <code>fuente</code>, <code>ancla</code>,<br />
+<code>minedu_local</code>, <code>importacion_log</code>, <code>diccionario</code>, <code>manzana_censo</code>,<br />
+<code>manzana_indicador</code>, <code>manzana_score</code>, <code>uso_suelo</code>, <code>uso_zona</code>, <code>empresa</code>,<br />
+<code>giro</code>, <code>giro_config</code>, <code>servicio</code>, <code>precio</code>, <code>zona</code>, <code>zona_estrato</code>,<br />
+<code>alquiler_distrito</code>, <code>geo_cache</code>.</p>
+<hr />
+<h2 id="11-configuracion-y-seguridad">11. Configuración y seguridad</h2>
+<ul>
+<li>La app <strong>no expone escritura por HTTP</strong>: no hay login, registro, carga de<br />
+  archivos ni endpoints de modificación.</li>
+<li>Las credenciales viven en <code>config/conexion.php</code>, con permisos <code>0640</code>; el<br />
+  archivo está excluido de Git y bloqueado por <code>config/.htaccess</code>.</li>
+<li><code>db/.htaccess</code> devuelve <strong>403</strong> a todo; la raíz bloquea <code>*.sql</code>, dumps,<br />
+<code>.git/</code>, <code>instalado.lock</code>, <code>CLAVE.txt</code>, <code>INSTALACION.md</code>, <code>.env*</code> y logs.</li>
+<li>El instalador exige una <strong>clave privada</strong> (<code>password_verify</code> contra<br />
+<code>CLAVE_HASH</code>), no sobrescribe bases con tablas, conserva el progreso de la<br />
+  importación y se borra al finalizar.</li>
+<li>La API valida parámetros con <strong>whitelist</strong>, sirve geometrías con<br />
+<code>ST_AsGeoJSON</code> y no concatena SQL libre.</li>
+<li><code>CORS</code> es abierto (<code>*</code>) a propósito: son datos públicos de solo lectura. En<br />
+  producción conviene poner la app detrás de <strong>HTTPS</strong> y valorar un límite de<br />
+  tasa en el servidor.</li>
+<li><code>serialize_precision = -1</code> evita que las coordenadas se impriman con 50<br />
+  decimales y multiplica el tamaño de las respuestas.</li>
+<li>Los assets se sirven con <code>Cache-Control: no-cache, must-revalidate</code> para que<br />
+  una entrega nueva no quede oculta por la caché del navegador.</li>
+<li>Los datos crudos y los dumps con datos reales <strong>no se versionan</strong>; el dump de<br />
+  entrega se publica solo porque el proyecto lo requiere.</li>
+<li>Antes de publicar, revisar que no entren <code>config/conexion.php</code>,<br />
+<code>db/CLAVE.txt</code>, <code>hostinger/</code>, logs ni respaldos.</li>
+</ul>
+<hr />
+<h2 id="12-limitaciones-y-consideraciones">12. Limitaciones y consideraciones</h2>
+<ul>
+<li>Los datos son <strong>cortes fechados</strong> (INEI 2017/2020, OGIT 03-2026, MINEDU,<br />
+  RENIPRESS, OpenStreetMap); no hay actualización en tiempo real.</li>
+<li><strong>21.382 manzanas no tienen censo</strong>. Sus indicadores de población quedan en<br />
+<code>NULL</code> y su confianza es <code>baja</code>; el modelo no inventa habitantes.</li>
+<li>La <strong>demanda</strong> es población escolar a ≤300 m, no flujo peatonal ni consumo<br />
+  real. Sirve para comparar manzanas, no para prometer ventas.</li>
+<li>La <strong>zonificación</strong> es referencial: la clase oficial y el nivel de comercio<br />
+  deben confirmarse con la municipalidad antes de invertir.</li>
+<li>Los <strong>alquileres de Urbania</strong> son demostrativos y no se usan para recomendar.</li>
+<li>La <strong>competencia</strong> se basa en locales activos del registro; un local cerrado<br />
+  o no registrado puede alterar el descuento.</li>
+<li>El mapa requiere <strong>WebGL</strong>; navegadores muy antiguos o equipos sin aceleración<br />
+  pueden degradar la experiencia 3D.</li>
+<li>El PDF por CLI requiere <strong>Chrome/Chromium</strong>; sin él, la app sigue funcionando<br />
+  y el navegador puede imprimir la página A4.</li>
+<li>El dump pesa ≈50 MB comprimido y ≈142 MB descomprimido; la importación por<br />
+  web tarda unos minutos y es reanudable.</li>
+<li>El proyecto está probado en <strong>XAMPP/LAMPP y Hostinger (LiteSpeed)</strong>. Otro<br />
+  hosting debe comprobar <code>.htaccess</code>, <code>Options -Indexes</code> y las funciones<br />
+  espaciales de MySQL/MariaDB.</li>
+<li>No hay autenticación ni panel de administración; si en el futuro se agrega<br />
+  escritura, habrá que incorporar sesiones, roles y auditoría.</li>
+</ul>
+<h3 id="121-verificacion-y-pruebas">12.1 Verificación y pruebas</h3>
+<pre><code class="language-bash">php tools/importar.php auditoria   # 71 comprobaciones, 8 avisos conocidos
+node tools/api-check.mjs           # 154 comprobaciones de API
+node tools/verify.mjs              # 68 comprobaciones de interfaz
+node tools/f7.mjs                  # puerta completa (6/6)
+php tools/robustez.php             # sensibilidad de pesos y TOP-N
+</code></pre>
+<p>Estado reportado por la documentación de la entrega: <strong><code>f7</code> → 6/6</strong>,<br />
+auditoría de base limpia, 0 fallos en API e interfaz, e informe PDF<br />
+interpretativo generado y validado. Esta sesión de documentación no volvió a<br />
+ejecutar esas pruebas.</p>
+<p>La CI de GitHub ejecuta <code>php -l</code>, <code>node --check</code>, el arranque del CLI y la carga<br />
+de <code>db/schema.sql</code> en MariaDB 10.4. La puerta completa se corre en local porque<br />
+necesita los datos crudos y Chrome headless.</p>
+<p>En el monorepo de la empresa, el workflow raíz<br />
+<code>.github/workflows/geo-metropolitano.yml</code> ejecuta los mismos jobs y solo se<br />
+dispara cuando cambia <code>Huamani_Jhosep-GeoMetropolitano/**</code>. Los workflows que<br />
+están dentro de una subcarpeta no son ejecutados por GitHub.</p>
+<hr />
+<h2 id="13-autor-y-entrega">13. Autor y entrega</h2>
+<p><strong>Proyecto:</strong> GeoMetropolitano — Mapa de oportunidad comercial de Lima<br />
+Metropolitana<br />
+<strong>Organización:</strong> DEVIOZ Company<br />
+<strong>Autor:</strong> Jhosep Steeven Huamani García<br />
+<strong>Arquitectura:</strong> PHP 8.2+ nativo, MySQL/MariaDB, HTML/CSS/JS vanilla y<br />
+MapLibre GL JS<br />
+<strong>Repositorio de la empresa:</strong><br />
+<code>https://github.com/DeviozCompany/Proyectos/tree/main/Huamani_Jhosep-GeoMetropolitano</code><br />
+<strong>Repositorio personal de origen:</strong><br />
+<code>https://github.com/JhosepSteeven-Software-Engineer/GeoMetropolitano</code></p>
+<p><strong>Alcance de esta documentación:</strong> describe el código, el esquema, el ETL, la<br />
+API, la ficha interpretativa y el flujo de instalación de la versión actual.<br />
+Los datos crudos de 530 MB no forman parte del repositorio; el dump comprimido<br />
+sí se incluye para que la entrega sea autocontenida.</p>
+<blockquote>
+<p>Documento generado a partir de la estructura real del proyecto: <code>api/</code>,<br />
+<code>js/</code>, <code>db/</code>, <code>tools/</code>, <code>instalar.php</code>, <code>INSTALACION.md</code> y <code>MAÑANA.md</code>.<br />
+Verificar siempre la zonificación y las fuentes oficiales antes de tomar una<br />
+decisión comercial.</p>
+</blockquote>
+<h3 id="131-contexto-de-la-entrega">13.1 Contexto de la entrega</h3>
+<p>Proyecto académico de la <strong>UCV</strong> (ver <code>Cronograma_Proyecto_UCV.xlsx</code>) presentado<br />
+en <strong>EXPOTEC</strong> (<code>EXPOSICION_EXPOTEC.md</code>) y desarrollado para <strong>DEVIOZ Company</strong>.<br />
+La entrega incluye código, esquema, dump comprimido y documentación; los datos<br />
+crudos de 530 MB se obtienen por separado porque son re-descargables.</p>
+<hr />
+<h2 id="14-publicacion-y-actualizaciones-en-el-repositorio-de-la-empresa">14. Publicación y actualizaciones en el repositorio de la empresa</h2>
+<p>El proyecto se publica como una carpeta dentro del monorepo<br />
+<a href="https://github.com/DeviozCompany/Proyectos"><code>DeviozCompany/Proyectos</code></a>:</p>
+<pre><code class="language-text">Proyectos/
+└── Huamani_Jhosep-GeoMetropolitano/
+    └── (este proyecto)
+</code></pre>
+<h3 id="141-regla-de-oro">14.1 Regla de oro</h3>
+<p>Solo se publica lo que está <strong>commiteado</strong> en el repositorio de desarrollo. Así<br />
+nunca se filtran <code>config/conexion.php</code>, <code>db/CLAVE.txt</code>, <code>hostinger/</code>, los datos<br />
+crudos ni los respaldos.</p>
+<h3 id="142-sincronizacion-automatica">14.2 Sincronización automática</h3>
+<p>Con un clon del monorepo en <code>~/ProyectosDevioz</code>:</p>
+<pre><code class="language-bash">tools/publicar_devioz.sh
+</code></pre>
+<p>El script:</p>
+<ol>
+<li>Exige que el repo de desarrollo esté limpio (sin cambios sin commitear).</li>
+<li>Actualiza el clon del monorepo con <code>git pull --ff-only</code>.</li>
+<li>Exporta <code>git archive HEAD</code> a la carpeta <code>Huamani_Jhosep-GeoMetropolitano/</code>.</li>
+<li>Commitea y hace <code>push</code> a <code>main</code>.</li>
+</ol>
+<p>Opciones:</p>
+<pre><code class="language-bash">tools/publicar_devioz.sh /ruta/al/clon        # otra ubicación del monorepo
+tools/publicar_devioz.sh /ruta/al/clon --no-push  # solo commit local
+</code></pre>
+<h3 id="143-sincronizacion-manual">14.3 Sincronización manual</h3>
+<pre><code class="language-bash">git clone https://github.com/DeviozCompany/Proyectos.git ~/ProyectosDevioz
+git -C ~/ProyectosDevioz pull --ff-only
+rm -rf ~/ProyectosDevioz/Huamani_Jhosep-GeoMetropolitano
+mkdir -p ~/ProyectosDevioz/Huamani_Jhosep-GeoMetropolitano
+git archive HEAD | tar -x -C ~/ProyectosDevioz/Huamani_Jhosep-GeoMetropolitano
+cd ~/ProyectosDevioz
+git add Huamani_Jhosep-GeoMetropolitano
+git commit -m &quot;feat: actualiza GeoMetropolitano&quot;
+git push origin main
+</code></pre>
+<h3 id="144-antes-de-publicar">14.4 Antes de publicar</h3>
+<ul>
+<li>[ ] <code>git status</code> limpio en el repo de desarrollo.</li>
+<li>[ ] <code>node tools/f7.mjs</code> en verde (si hay datos y Chrome).</li>
+<li>[ ] <code>php tools/importar.php auditoria</code> sin fallos.</li>
+<li>[ ] README y <code>INSTALACION.md</code> actualizados.</li>
+<li>[ ] Ningún archivo de credenciales, dump crudo ni backup en el commit.</li>
+</ul>
+<hr />
+<h2 id="15-validacion-de-esta-documentacion">15. Validación de esta documentación</h2>
+<p><strong>Verificado contra el repositorio:</strong></p>
+<ul>
+<li>Las rutas, scripts, tablas y endpoints citados existen en el proyecto:<br />
+<code>api/index.php</code> (14 acciones), <code>tools/importar.php</code>, <code>db/schema.sql</code>,<br />
+<code>db/geometropolitano.sql.gz</code> (22 tablas), <code>instalar.php</code>, <code>js/</code> y <code>css/</code>.</li>
+<li>Los comandos de instalación, ETL y verificación coinciden con los archivos<br />
+  reales de <code>tools/</code>.</li>
+<li>El diagrama Mermaid usa <code>flowchart TD</code> con etiquetas entre comillas; GitHub<br />
+  lo renderiza. No se pudo previsualizar el render dentro de esta sesión.</li>
+<li>No se incluyeron credenciales, tokens ni valores reales de configuración.</li>
+</ul>
+<p><strong>No verificado en esta sesión:</strong></p>
+<ul>
+<li>No se ejecutó una instalación completa, el ETL ni <code>node tools/f7.mjs</code>; esas<br />
+  pruebas requieren los datos crudos, una base cargada y/o Chrome headless.</li>
+<li>Las cifras de 154 comprobaciones de API, 68 de interfaz, <code>f7</code> 6/6 y 71<br />
+  comprobaciones de auditoría provienen de la documentación y los scripts del<br />
+  proyecto, no de una corrida nueva.</li>
+<li>No se confirmó una URL pública de demostración.</li>
+<li>La sigla <strong>UCV</strong> se mantuvo tal cual: los documentos del proyecto no<br />
+  incluyen el nombre completo de la institución.</li>
+</ul>
+<p>Documentación actualizada el <strong>2026-12-03</strong>.</p>
+  </article>
+</main>
+<footer>Documento de entrega · GeoMetropolitano · DEVIOZ Company · Jhosep Steeven Huamani García</footer>
+</body>
+</html>
